@@ -23,7 +23,7 @@ body {
   }
 
   .invalid-feedback {
-    display: flex;
+    display: none;
   }
 
   .img-mb {
@@ -51,7 +51,7 @@ body {
   }
 
   .invalid-feedback {
-    display: flex;
+    display: none;
   }
 
   .img-mb {
@@ -144,9 +144,9 @@ body {
     font-weight: 500;
   }
 
-  .chart-pie h2 {
+  .chart-pie h2.fs-3 {
     font-weight: 500;
-    color: #290661;
+    color: #290661 !important;
     margin-bottom: 20px;
   }
 
