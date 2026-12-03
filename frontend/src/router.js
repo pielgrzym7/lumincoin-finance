@@ -1,6 +1,8 @@
 import {Dashboard} from "./components/dashboard";
+import {Layout} from "./components/layout.js";
 import {Login} from "./components/auth/login";
 import {SignUp} from "./components/auth/sign-up";
+import {Logout} from "./components/auth/logout";
 import {Income} from "./components/income/income";
 import {CreateIncome} from "./components/income/create-income";
 import {EditIncome} from "./components/income/edit-income";
@@ -23,63 +25,82 @@ export class Router {
                 route: '/',
                 title: 'Дашборд',
                 filePathTemplate: '/templates/dashboard.html ',
+                useLayout: '/templates/layout.html', //использование универс. шаблона для всех страниц(кроме login/sign-up)
                 load: () => {
                     new Dashboard();
+                    new Layout();
                 },
             },
             {
                 route: '/404',
                 title: 'Страница не найдена',
                 filePathTemplate: '/templates/404.html ',
+                useLayout: false
             },
             {
                 route: '/login',
                 title: 'Логин',
                 filePathTemplate: '/templates/pages/auth/login.html ',
+                useLayout: false,
                 load: () => {
-                    new Login();
+                    new Login(this.openNewRoute.bind(this));
                 },
             },
             {
                 route: '/sign-up',
                 title: 'Регистрация',
                 filePathTemplate: '/templates/pages/auth/sign-up.html ',
+                useLayout: false,
                 load: () => {
-                    new SignUp()
+                    new SignUp(this.openNewRoute.bind(this))
+                },
+            },
+            {
+                route: '/logout',
+                load: () => {
+                    new Logout(this.openNewRoute.bind(this))
                 },
             },
             {
                 route: '/income',
                 title: 'Доходы',
                 filePathTemplate: '/templates/pages/income/income.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new Income()
+                    new Income();
+                    new Layout();
                 },
             },
             {
-                route: '/create-income',
-                // route: '/income/create-income', //правильный вариант роута
+                // route: '/create-income',
+                route: '/income/create-income', //правильный вариант роута
                 title: 'Создать категорию доходов',
                 filePathTemplate: '/templates/pages/income/create-income.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateIncome()
+                    new CreateIncome();
+                    new Layout();
                 },
             },
             {
-                route: '/edit-income',
-                // route: '/income/edit-income',
+                // route: '/edit-income',
+                route: '/income/edit-income',
                 title: 'Редактирование категории доходов',
                 filePathTemplate: '/templates/pages/income/edit-income.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditIncome()
+                    new EditIncome();
+                    new Layout();
                 },
             },
             {
                 route: '/expenses',
                 title: 'Расходы',
                 filePathTemplate: '/templates/pages/expenses/expenses.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new Expenses()
+                    new Expenses();
+                    new Layout();
                 },
             },
             {
@@ -87,8 +108,10 @@ export class Router {
                 // route: '/income/create-expenses',
                 title: 'Создать категорию расходов',
                 filePathTemplate: '/templates/pages/expenses/create-expenses.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateExpenses()
+                    new CreateExpenses();
+                    new Layout();
                 },
             },
             {
@@ -96,35 +119,43 @@ export class Router {
                 // route: '/income/edit-expenses',
                 title: 'Редактирование категории расходов',
                 filePathTemplate: '/templates/pages/expenses/edit-expenses.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditExpenses()
+                    new EditExpenses();
+                    new Layout();
                 },
             },
             {
-                route: '/income-expenses',
-                // route: '/income-expenses/income-expenses',
+                // route: '/income-expenses',
+                route: '/income-expenses/income-expenses',
                 title: 'Доходы и Расходы',
                 filePathTemplate: '/templates/pages/income-expenses/income-expenses.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new IncomeExpenses()
+                    new IncomeExpenses(this.openNewRoute.bind(this));
+                    new Layout();
                 },
             },
             {
-                route: '/create-income-expenses',
-                // route: '/income-expenses/create-income-expenses',
+                // route: '/create-income-expenses',
+                route: '/income-expenses/create-income-expenses',
                 title: 'Создание доходов и расходов',
                 filePathTemplate: '/templates/pages/income-expenses/create-income-expenses.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateIncomeExpenses()
+                    new CreateIncomeExpenses();
+                    new Layout();
                 },
             },
             {
-                route: '/edit-income-expenses',
+                route: '/income-expenses/edit-income-expenses',
                 // route: '/income/edit-expenses',
                 title: 'Редактирование доходов и расходов',
                 filePathTemplate: '/templates/pages/income-expenses/edit-income-expenses.html ',
+                useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditIncomeExpenses()
+                    new EditIncomeExpenses();
+                    new Layout();
                 },
             }
 
@@ -134,6 +165,34 @@ export class Router {
     initEvents() {
         window.addEventListener('DOMContentLoaded', this.activateRoute.bind(this)); //ф-ция сработает  когда пользователь впервые вошел на стр
         window.addEventListener('popstate', this.activateRoute.bind(this)); //когда пользователь уже на стр и переходит по страницам нашего веб-прил
+        document.addEventListener('click', this.clickHandler.bind(this));
+    }
+
+    async openNewRoute(url) {
+        history.pushState({}, '', url);
+        await this.activateRoute();
+    }
+
+    async clickHandler(event) {
+
+        let element = null;
+        if (event.target.nodeName === 'A') {
+            element = event.target;
+        } else if (event.target.parentNode.nodeName === 'A') {
+            element = event.target.parentNode;
+        }
+
+        if (element) {
+            event.preventDefault();
+
+            const url = element.href.replace(window.location.origin, '')
+            if (!url || element.href === '/#' || url.startsWith('javascript:void(0);')) {
+                return;
+            }
+
+            await this.openNewRoute(url);
+        }
+
 
     }
 
@@ -145,12 +204,17 @@ export class Router {
             this.titlePageElement.innerText = newRoute.title + ' | LuminCoin Finance';
         }
 
-
         if (newRoute.filePathTemplate) {
-            this.contentPageElement.innerHTML = await fetch(newRoute.filePathTemplate).then(response => response.text());
-
+            let contentBlock = this.contentPageElement;
+            if (newRoute.useLayout) {
+                //рендер лояута в #content, и в лояут filePathTemplate
+                this.contentPageElement.innerHTML = await fetch(newRoute.useLayout).then(response => response.text());
+                contentBlock = document.getElementById('main-content'); //.content-layout
+            }
+            contentBlock.innerHTML = await fetch(newRoute.filePathTemplate).then(response => response.text());
 
         }
+
 
         if (newRoute.load && typeof newRoute.load === 'function') {
             newRoute.load();
@@ -161,7 +225,8 @@ export class Router {
 
         } else {
             console.log('нет стр')
-            window.location = '/404';
+            history.pushState({}, '', '/404');
+            // await this.activateRoute();
 
         }
     }

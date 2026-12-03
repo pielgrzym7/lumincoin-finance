@@ -1,36 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="c00002e7-1f7d-4c3b-9814-2e6e9344992a" name="Changes" comment="" />
+    <list default="true" id="c00002e7-1f7d-4c3b-9814-2e6e9344992a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/auth/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/auth/login.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/auth/logout.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/auth/logout.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/auth/sign-up.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/auth/sign-up.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/dashboard.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/dashboard.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/income-expenses/income-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income-expenses/income-expenses.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/router.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/router.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/styles/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/styles/styles.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/layout.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/layout.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/auth/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/auth/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/auth/sign-up.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/auth/sign-up.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/create-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/create-expenses.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/edit-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/edit-expenses.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/expenses.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/create-income-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/create-income-expenses.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/edit-income-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/edit-income-expenses.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/income-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/income-expenses.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income/create-income.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income/create-income.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income/edit-income.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income/edit-income.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income/income.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income/income.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/utils/auth-utils.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/auth-utils.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/utils/http-utils.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/http-utils.js" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="3MW1ClhmTrdw59gnuEctd4oyFEK" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;step2&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/1-TiIF_Web-Seite/itlogia/projects/lumincoinFinance-mod10&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2025.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\1-TiIF_Web-Seite\itlogia\projects\lumincoinFinance-mod10\frontend\src\components" />
+      <recent name="D:\1-TiIF_Web-Seite\itlogia\projects\lumincoinFinance-mod10\frontend\src\components\auth" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -45,11 +89,32 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1795451384702</updated>
-      <workItem from="1795451386771" duration="306000" />
+      <workItem from="1795451386771" duration="971000" />
+      <workItem from="1795516749443" duration="4380000" />
+      <workItem from="1795602175947" duration="15391000" />
+      <workItem from="1795773948290" duration="29688000" />
+      <workItem from="1795958550130" duration="1415000" />
+      <workItem from="1796033214110" duration="5712000" />
+      <workItem from="1796042742383" duration="11848000" />
+      <workItem from="1796118621869" duration="15254000" />
+      <workItem from="1796209344433" duration="25000" />
+      <workItem from="1796210534335" duration="10631000" />
+      <workItem from="1796285754373" duration="18573000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
