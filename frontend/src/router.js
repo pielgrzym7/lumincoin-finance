@@ -1,4 +1,5 @@
 import {Dashboard} from "./components/dashboard";
+import {Layout} from "./components/layout.js";
 import {Login} from "./components/auth/login";
 import {SignUp} from "./components/auth/sign-up";
 import {Logout} from "./components/auth/logout";
@@ -27,6 +28,7 @@ export class Router {
                 useLayout: '/templates/layout.html', //использование универс. шаблона для всех страниц(кроме login/sign-up)
                 load: () => {
                     new Dashboard();
+                    new Layout();
                 },
             },
             {
@@ -65,27 +67,30 @@ export class Router {
                 filePathTemplate: '/templates/pages/income/income.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new Income()
+                    new Income();
+                    new Layout();
                 },
             },
             {
-                route: '/create-income',
-                // route: '/income/create-income', //правильный вариант роута
+                // route: '/create-income',
+                route: '/income/create-income', //правильный вариант роута
                 title: 'Создать категорию доходов',
                 filePathTemplate: '/templates/pages/income/create-income.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateIncome()
+                    new CreateIncome();
+                    new Layout();
                 },
             },
             {
-                route: '/edit-income',
-                // route: '/income/edit-income',
+                // route: '/edit-income',
+                route: '/income/edit-income',
                 title: 'Редактирование категории доходов',
                 filePathTemplate: '/templates/pages/income/edit-income.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditIncome()
+                    new EditIncome();
+                    new Layout();
                 },
             },
             {
@@ -94,7 +99,8 @@ export class Router {
                 filePathTemplate: '/templates/pages/expenses/expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new Expenses()
+                    new Expenses();
+                    new Layout();
                 },
             },
             {
@@ -104,7 +110,8 @@ export class Router {
                 filePathTemplate: '/templates/pages/expenses/create-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateExpenses()
+                    new CreateExpenses();
+                    new Layout();
                 },
             },
             {
@@ -114,37 +121,41 @@ export class Router {
                 filePathTemplate: '/templates/pages/expenses/edit-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditExpenses()
+                    new EditExpenses();
+                    new Layout();
                 },
             },
             {
-                route: '/income-expenses',
-                // route: '/income-expenses/income-expenses',
+                // route: '/income-expenses',
+                route: '/income-expenses/income-expenses',
                 title: 'Доходы и Расходы',
                 filePathTemplate: '/templates/pages/income-expenses/income-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new IncomeExpenses()
+                    new IncomeExpenses(this.openNewRoute.bind(this));
+                    new Layout();
                 },
             },
             {
-                route: '/create-income-expenses',
-                // route: '/income-expenses/create-income-expenses',
+                // route: '/create-income-expenses',
+                route: '/income-expenses/create-income-expenses',
                 title: 'Создание доходов и расходов',
                 filePathTemplate: '/templates/pages/income-expenses/create-income-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateIncomeExpenses()
+                    new CreateIncomeExpenses();
+                    new Layout();
                 },
             },
             {
-                route: '/edit-income-expenses',
+                route: '/income-expenses/edit-income-expenses',
                 // route: '/income/edit-expenses',
                 title: 'Редактирование доходов и расходов',
                 filePathTemplate: '/templates/pages/income-expenses/edit-income-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditIncomeExpenses()
+                    new EditIncomeExpenses();
+                    new Layout();
                 },
             }
 
@@ -215,7 +226,7 @@ export class Router {
         } else {
             console.log('нет стр')
             history.pushState({}, '', '/404');
-            await this.activateRoute();
+            // await this.activateRoute();
 
         }
     }

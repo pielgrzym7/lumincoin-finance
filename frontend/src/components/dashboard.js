@@ -1,30 +1,10 @@
 import {Chart} from "chart.js/auto";
 
+export * from "./layout.js";
+
 export class Dashboard {
     constructor() {
         console.log('dash');
-
-
-        //боковое меню дашборда
-        const buttons = document.querySelectorAll('.nav-item.nav-style > .nav-link');
-        let activeButton = null;
-
-        buttons.forEach(button => {
-            button.addEventListener('click', (event) => {
-                event.preventDefault();
-                if (activeButton !== button) {
-                    if (activeButton) {
-                        activeButton.classList.remove('active');
-                        activeButton.classList.remove('active-dash');
-                    }
-                    button.classList.add('active');
-                    button.classList.add('active-dash');
-                    activeButton = button;
-                }
-            })
-        })
-
-
         this.startChart();
     }
 
@@ -66,4 +46,5 @@ export class Dashboard {
         });
 
     }
+
 }

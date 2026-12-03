@@ -25,35 +25,27 @@
                     </li>
 
                     <li class="nav-item nav-style">
-                        <a href="/income-expenses" class="nav-link ">
+                        <a href="/income-expenses/income-expenses" class="nav-link ">
                             <i class="fa-solid fa-money-check-dollar"></i>
                             Доходы & Расходы
                         </a>
                     </li>
-
-
-                    <li class=" nav-item nav-style d-flex justify-content-between  ">
-                        <a href="javascript:void(0);" class="nav-link d-inline-flex align-items-center collapsed "
-                           data-bs-toggle="collapse" data-bs-target="#category-collapse" aria-expanded="false">
+                    <li class="nav-item nav-style ">
+                        <a href="javascript:void(0);" class="nav-link d-inline-flex align-items-center collapsed   "
+                           data-bs-target="#category-collapse" data-bs-toggle="collapse"
+                           aria-expanded="false" id="category-button">
                             Категории
                             <i class="fa-solid fa-chevron-right " style="margin-left: 65px"></i>
                         </a>
+                        <div class="category-items collapse list-group rounded-top-0 "
+                             style="border: 1px solid var(--bs-primary);" id="category-collapse">
+                            <a class="list-group-item bg-transparent nav-link rounded-0 border-0 " href="/income"
+                               id=" ">Доходы</a>
+                            <a class="list-group-item bg-transparent nav-link rounded-top-0 border-0" href="/expenses"
+                               id="">Расходы</a>
+                        </div>
                     </li>
 
-                    <div class="collapse " id="category-collapse">
-                        <ul class="btn-toggle-nav list-unstyled fw-normal small">
-                            <li class="nav-item nav-style">
-                                <a href="/income" class="nav-link ">
-                                    Доходы
-                                </a>
-                            </li>
-                            <li class="nav-item nav-style">
-                                <a href="/expenses" class="nav-link ">
-                                    Расходы
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
                 </ul>
 
                 <div class="cen">
@@ -72,11 +64,11 @@
                              data-bs-toggle="dropdown"
                              aria-expanded="false" style="font-size: 14px">
                             <div class="d-flex justify-content-center align-items-center rounded-circle me-3"
-                                 style="width: 36px; height: 36px; background-color: #D9D9D9; ">
+                                 style="min-width: 36px; width: 36px; height: 36px; background-color: #D9D9D9; ">
                                 <i class="fa-regular fa-user"
                                    style="color: #6C757D"></i>
                             </div>
-                            Roman Chernov
+                            <div id="user" class="text-wrap text-break">Roman Chernov</div>
                         </div>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="/logout">Выйти</a></li>

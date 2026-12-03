@@ -6,7 +6,8 @@ export class SignUp {
 
         console.log('sign-up')
         this.openNewRoute = openNewRoute;
-        if (AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)) {
+        if (AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)) {
+            // if (AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)) {
             return this.openNewRoute('/');
 
         }
@@ -23,6 +24,7 @@ export class SignUp {
         this.repeatPasswordElement = document.getElementById('repeat-password');
         this.repeatPasswordErrorElement = document.getElementById('repeat-password-error');
         this.commonErrorElement = document.getElementById('common-error');
+        this.rememberMeElement = document.getElementById('form-check-remember');
         document.getElementById('process-button').addEventListener('click', this.signUp.bind(this));
     }
 
@@ -87,7 +89,7 @@ export class SignUp {
         this.commonErrorElement.style.display = 'none';
         if (this.validateForm()) {
 
-            const result = await HttpUtils.request('/signup', 'POST', {
+            const result = await HttpUtils.request('/signup', 'POST', false, {
                 name: this.nameElement.value,
                 lastName: this.lastNameElement.value,
                 email: this.emailElement.value,
@@ -109,10 +111,28 @@ export class SignUp {
                 id: result.response.user.id, email: result.response.user.email,
             })
 
+            const loginResult = await HttpUtils.request('/login', 'POST', false, {
+                email: this.emailElement.value,
+                password: this.passwordElement.value,
+                rememberMe: this.rememberMeElement.checked
+            })
+
+            if (loginResult.error || !loginResult.response || (loginResult.response && !loginResult.response.tokens.accessToken || !loginResult.response.tokens.refreshToken ||
+                !loginResult.response.user.name || !loginResult.response.user.lastName || !loginResult.response.user.id)) {
+                this.commonErrorElement.style.display = 'block';
+                return;
+            }
+            AuthUtils.setAuthInfo(loginResult.response.tokens.accessToken, loginResult.response.tokens.refreshToken, {
+                name: loginResult.response.user.name, lastName: loginResult.response.user.lastName,
+                id: loginResult.response.user.id
+            })
+
 
             this.openNewRoute('/');
         }
     }
+
+
 }
 
 
