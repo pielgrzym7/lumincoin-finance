@@ -1,9 +1,14 @@
 import {Chart} from "chart.js/auto";
+import {AuthUtils} from "../utils/auth-utils";
 
 export * from "./layout.js";
 
 export class Dashboard {
-    constructor() {
+    constructor(openNewRoute) {
+        this.openNewRoute = openNewRoute;
+        if (!AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || !AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)) {
+            return this.openNewRoute('/login');
+        }
         console.log('dash');
         this.startChart();
     }

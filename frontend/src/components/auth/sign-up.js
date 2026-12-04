@@ -3,7 +3,7 @@ import {HttpUtils} from "../../utils/http-utils";
 
 export class SignUp {
     constructor(openNewRoute) {
-
+        AuthUtils.removeAuthInfo();
         console.log('sign-up')
         this.openNewRoute = openNewRoute;
         if (AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)) {

@@ -27,7 +27,7 @@ export class Router {
                 filePathTemplate: '/templates/dashboard.html ',
                 useLayout: '/templates/layout.html', //использование универс. шаблона для всех страниц(кроме login/sign-up)
                 load: () => {
-                    new Dashboard();
+                    new Dashboard(this.openNewRoute.bind(this));
                     new Layout();
                 },
             },
@@ -67,7 +67,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/income/income.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new Income();
+                    new Income(this.openNewRoute.bind(this));
                     new Layout();
                 },
             },
@@ -78,7 +78,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/income/create-income.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateIncome();
+                    new CreateIncome(this.openNewRoute.bind(this));
                     new Layout();
                 },
             },
@@ -89,7 +89,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/income/edit-income.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditIncome();
+                    new EditIncome(this.openNewRoute.bind(this));
                     new Layout();
                 },
             },
@@ -99,7 +99,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/expenses/expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new Expenses();
+                    new Expenses(this.openNewRoute.bind(this));
                     new Layout();
                 },
             },
@@ -110,7 +110,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/expenses/create-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateExpenses();
+                    new CreateExpenses(this.openNewRoute.bind(this));
                     new Layout();
                 },
             },
@@ -121,7 +121,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/expenses/edit-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditExpenses();
+                    new EditExpenses(this.openNewRoute.bind(this));
                     new Layout();
                 },
             },
@@ -143,7 +143,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/income-expenses/create-income-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new CreateIncomeExpenses();
+                    new CreateIncomeExpenses(this.openNewRoute.bind(this));
                     new Layout();
                 },
             },
@@ -154,7 +154,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/income-expenses/edit-income-expenses.html ',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new EditIncomeExpenses();
+                    new EditIncomeExpenses(this.openNewRoute.bind(this));
                     new Layout();
                 },
             }

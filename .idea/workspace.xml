@@ -6,27 +6,23 @@
   <component name="ChangeListManager">
     <list default="true" id="c00002e7-1f7d-4c3b-9814-2e6e9344992a" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/frontend/src/components/auth/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/auth/login.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/auth/logout.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/auth/logout.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/auth/sign-up.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/auth/sign-up.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/dashboard.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/dashboard.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/expenses/create-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/expenses/create-expenses.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/expenses/edit-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/expenses/edit-expenses.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/expenses/expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/expenses/expenses.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/income-expenses/create-income-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income-expenses/create-income-expenses.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/income-expenses/edit-income-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income-expenses/edit-income-expenses.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/income-expenses/income-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income-expenses/income-expenses.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/income/create-income.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income/create-income.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/income/edit-income.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income/edit-income.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/income/income.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income/income.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/layout.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/layout.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/router.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/router.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/styles/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/styles/styles.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/dashboard.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/layout.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/layout.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/auth/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/auth/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/auth/sign-up.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/auth/sign-up.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/create-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/create-expenses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/edit-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/edit-expenses.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/expenses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/create-income-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/create-income-expenses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/edit-income-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/edit-income-expenses.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/income-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/income-expenses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income/create-income.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income/create-income.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income/edit-income.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income/edit-income.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income/income.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income/income.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/utils/auth-utils.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/auth-utils.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/utils/http-utils.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/http-utils.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -99,7 +95,8 @@
       <workItem from="1796118621869" duration="15254000" />
       <workItem from="1796209344433" duration="25000" />
       <workItem from="1796210534335" duration="10631000" />
-      <workItem from="1796285754373" duration="18573000" />
+      <workItem from="1796285754373" duration="25152000" />
+      <workItem from="1796389667567" duration="6528000" />
     </task>
     <servers />
   </component>
@@ -111,7 +108,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/step2" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>

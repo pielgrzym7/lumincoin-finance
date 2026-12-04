@@ -39,6 +39,16 @@ export class AuthUtils {
         }
     }
 
+    //
+    // static noAccessRefreshTokens () {
+    //     if (AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)) {
+    //         // if (AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)) {
+    //         // return result.redirect = '/login';;
+    //         return this.openNewRoute('/');
+    //
+    //     }
+    // }
+
     // static async updateRefreshToken() {
     //
     //     let result = false;//т.е. не получилось обновить токен

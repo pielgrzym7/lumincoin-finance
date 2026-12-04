@@ -1,11 +1,14 @@
-// import {HttpUtils} from "../../utils/http-utils";
+import {HttpUtils} from "../../utils/http-utils";
+import {AuthUtils} from "../../utils/auth-utils";
 
 export class IncomeExpenses {
     constructor(openNewRoute) {
 
         console.log('income-expenses')
         this.openNewRoute = openNewRoute;
-
+        if (!AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || !AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)) {
+            return this.openNewRoute('/login');
+        }
         // this.getIncomeExpenses().then();
     }
 

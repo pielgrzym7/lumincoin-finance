@@ -1,8 +1,9 @@
 import {AuthUtils} from "../utils/auth-utils";
 
-export class Layout{
+export class Layout {
 
     constructor() {
+
         this.userName = document.getElementById("user");
         this.getUserInfo();
 
@@ -77,8 +78,9 @@ export class Layout{
         let userInfo = JSON.parse(AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey));
         let userName = userInfo.name;
         let userLastName = userInfo.lastName;
-        this.userName.innerText = `${userName} ${userLastName}`
-
+        if (userName && userLastName) {
+            this.userName.innerText = `${userName} ${userLastName}`
+        }
     }
 }
 
