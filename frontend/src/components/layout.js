@@ -3,9 +3,11 @@ import {AuthUtils} from "../utils/auth-utils";
 export class Layout {
 
     constructor() {
-
         this.userName = document.getElementById("user");
-        this.getUserInfo();
+        if (AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)) {
+              this.getUserInfo();
+        }
+
 
         const path = window.location.pathname;
         const toggle = document.getElementById('category-button');

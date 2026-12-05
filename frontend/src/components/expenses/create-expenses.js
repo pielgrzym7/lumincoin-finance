@@ -1,5 +1,3 @@
-import {AuthUtils} from "../../utils/auth-utils";
-
 export class CreateExpenses{
     constructor(openNewRoute) {
 
@@ -7,8 +5,5 @@ export class CreateExpenses{
 
         this.openNewRoute = openNewRoute;
 
-        if (!AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || !AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)) {
-            return this.openNewRoute('/login');
-        }
     }
 }

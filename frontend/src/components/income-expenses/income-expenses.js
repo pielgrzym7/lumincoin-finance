@@ -6,9 +6,7 @@ export class IncomeExpenses {
 
         console.log('income-expenses')
         this.openNewRoute = openNewRoute;
-        if (!AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || !AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)) {
-            return this.openNewRoute('/login');
-        }
+
         // this.getIncomeExpenses().then();
     }
 
