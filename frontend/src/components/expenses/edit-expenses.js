@@ -1,6 +1,8 @@
 export class EditExpenses{
-    constructor() {
+    constructor(openNewRoute) {
 
         console.log('edit-expenses')
+        this.openNewRoute = openNewRoute;
+
     }
 }

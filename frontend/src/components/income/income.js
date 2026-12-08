@@ -1,6 +1,7 @@
 export class Income{
-    constructor() {
+    constructor(openNewRoute) {
         console.log('income')
+        this.openNewRoute = openNewRoute;
 
     }
 }

@@ -1,7 +1,7 @@
-export class Expenses{
-    constructor() {
+export class Expenses {
+    constructor(openNewRoute) {
 
         console.log('expenses')
-
+        this.openNewRoute = openNewRoute;
     }
 }

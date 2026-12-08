@@ -1,6 +1,9 @@
+
 export class EditIncome{
-    constructor() {
+    constructor(openNewRoute) {
 
         console.log('edit-income')
+        this.openNewRoute = openNewRoute;
+
     }
 }

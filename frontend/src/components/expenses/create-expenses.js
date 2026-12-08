@@ -1,6 +1,9 @@
 export class CreateExpenses{
-    constructor() {
+    constructor(openNewRoute) {
 
         console.log('create-expenses')
+
+        this.openNewRoute = openNewRoute;
+
     }
 }

@@ -12,7 +12,8 @@ export default {
     entry: './src/app.js',
     output: {
         filename: "app.js",
-        path: path.resolve(__dirname, 'dist')
+        path: path.resolve(__dirname, 'dist'),
+        publicPath: '/' //чтобы можно было в урл строку напрямую вводить /expenses/edit-expenses, а не только /expenses.
     },
     devServer: {
         static: path.resolve(__dirname, 'public'),
@@ -34,7 +35,8 @@ export default {
     },
     plugins: [
         new HtmlWebpackPlugin({
-            template: './index.html'
+            template: './index.html',
+            // baseUrl: '/'
         }),
         new CopyPlugin({
             patterns: [
