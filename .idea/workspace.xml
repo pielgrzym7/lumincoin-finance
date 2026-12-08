@@ -4,26 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c00002e7-1f7d-4c3b-9814-2e6e9344992a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/auth/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/auth/login.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/auth/sign-up.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/auth/sign-up.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/dashboard.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/dashboard.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/expenses/create-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/expenses/create-expenses.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/expenses/edit-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/expenses/edit-expenses.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/expenses/expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/expenses/expenses.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/income-expenses/create-income-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income-expenses/create-income-expenses.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/income-expenses/edit-income-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income-expenses/edit-income-expenses.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/income-expenses/income-expenses.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income-expenses/income-expenses.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/income/create-income.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income/create-income.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/income/edit-income.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income/edit-income.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/income/income.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/income/income.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/layout.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/layout.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/router.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/router.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/expenses/expenses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/income-expenses.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income-expenses/income-expenses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/templates/pages/income/income.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/templates/pages/income/income.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/utils/auth-utils.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/utils/auth-utils.js" afterDir="false" />
-    </list>
+    <list default="true" id="c00002e7-1f7d-4c3b-9814-2e6e9344992a" name="Changes" comment="beginning step3" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -32,8 +13,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="HTML File" />
         <option value="JavaScript File" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -96,8 +77,22 @@
       <workItem from="1796209344433" duration="25000" />
       <workItem from="1796210534335" duration="10631000" />
       <workItem from="1796285754373" duration="25152000" />
-      <workItem from="1796389667567" duration="6528000" />
+      <workItem from="1796389667567" duration="7108000" />
+      <workItem from="1796462955632" duration="22221000" />
+      <workItem from="1796501776855" duration="43000" />
+      <workItem from="1796502392720" duration="1559000" />
+      <workItem from="1796635750371" duration="13765000" />
+      <workItem from="1796723566775" duration="1209000" />
     </task>
+    <task id="LOCAL-00001" summary="beginning step3">
+      <option name="closed" value="true" />
+      <created>1796724610259</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796724610259</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -114,7 +109,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="origin/step2" />
+                        <option value="step2" />
                       </list>
                     </value>
                   </entry>
@@ -125,5 +120,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="beginning step3" />
+    <option name="LAST_COMMIT_MESSAGE" value="beginning step3" />
   </component>
 </project>
