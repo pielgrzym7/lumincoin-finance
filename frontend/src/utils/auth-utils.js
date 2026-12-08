@@ -40,7 +40,6 @@ export class AuthUtils {
     }
 
 
-
     static async updateRefreshToken() {
 
         let result = false;//т.е. не получилось обновить токен
@@ -58,10 +57,10 @@ export class AuthUtils {
 
             if (response && response.status === 200) {
                 //Токен преобразуем в json
-                const tokens = await response.json(); //в tokens у нас будет объект (из ответа от сервера), состоящий из полей: accessToken, refreshToken, userId.
-                if (tokens && !tokens.error) {
+                const tokens2 = await response.json(); //в tokens у нас будет объект (из ответа от сервера), состоящий из полей: accessToken, refreshToken, userId.
+                if (tokens2 && !tokens2.error) {
                     //новую пару токен устанавливаем в  setAuthInfo в локал стораге
-                    this.setAuthInfo(tokens.tokens.accessToken, tokens.tokens.refreshToken);
+                    this.setAuthInfo(tokens2.tokens.accessToken, tokens2.tokens.refreshToken);
                     result = true;
                 }
             }
@@ -74,7 +73,6 @@ export class AuthUtils {
         return result;
 
     }
-
 
 
 }

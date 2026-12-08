@@ -4,11 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c00002e7-1f7d-4c3b-9814-2e6e9344992a" name="Changes" comment="" />
+    <list default="true" id="c00002e7-1f7d-4c3b-9814-2e6e9344992a" name="Changes" comment="beginning step3" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+        <option value="HTML File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -21,6 +29,7 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+<<<<<<< HEAD
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -33,8 +42,31 @@
     "nodejs_package_manager_path": "npm",
     "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2025.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
+=======
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;step2&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/1-TiIF_Web-Seite/itlogia/projects/lumincoinFinance-mod10&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2025.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+>>>>>>> step2
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\1-TiIF_Web-Seite\itlogia\projects\lumincoinFinance-mod10\frontend\src\components" />
+      <recent name="D:\1-TiIF_Web-Seite\itlogia\projects\lumincoinFinance-mod10\frontend\src\components\auth" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -49,11 +81,63 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1795451384702</updated>
-      <workItem from="1795451386771" duration="306000" />
+      <workItem from="1795451386771" duration="971000" />
+      <workItem from="1795516749443" duration="4380000" />
+      <workItem from="1795602175947" duration="15391000" />
+      <workItem from="1795773948290" duration="29688000" />
+      <workItem from="1795958550130" duration="1415000" />
+      <workItem from="1796033214110" duration="5712000" />
+      <workItem from="1796042742383" duration="11848000" />
+      <workItem from="1796118621869" duration="15254000" />
+      <workItem from="1796209344433" duration="25000" />
+      <workItem from="1796210534335" duration="10631000" />
+      <workItem from="1796285754373" duration="25152000" />
+      <workItem from="1796389667567" duration="7108000" />
+      <workItem from="1796462955632" duration="22221000" />
+      <workItem from="1796501776855" duration="43000" />
+      <workItem from="1796502392720" duration="1559000" />
+      <workItem from="1796635750371" duration="13765000" />
+      <workItem from="1796723566775" duration="1209000" />
     </task>
+    <task id="LOCAL-00001" summary="beginning step3">
+      <option name="closed" value="true" />
+      <created>1796724610259</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796724610259</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="step2" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="beginning step3" />
+    <option name="LAST_COMMIT_MESSAGE" value="beginning step3" />
   </component>
 </project>
