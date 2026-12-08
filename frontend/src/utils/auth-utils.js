@@ -39,48 +39,42 @@ export class AuthUtils {
         }
     }
 
-    //
-    // static noAccessRefreshTokens () {
-    //     if (AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)) {
-    //         // if (AuthUtils.getAuthInfo(AuthUtils.accessTokenKey) || AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)) {
-    //         // return result.redirect = '/login';;
-    //         return this.openNewRoute('/');
-    //
-    //     }
-    // }
 
-    // static async updateRefreshToken() {
-    //
-    //     let result = false;//т.е. не получилось обновить токен
-    //     const refreshToken = this.getAuthInfo(this.refreshTokenKey);
-    //     if (refreshToken) {
-    //         const response = await fetch(config.api + '/refresh', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-type': 'application/json',
-    //                 'Accept': 'application/json',
-    //             },
-    //             body: JSON.stringify({refreshToken: refreshToken}) //Рефреш токен получили из локал стораге
-    //         });
-    //
-    //
-    //         if (response && response.status === 200) {
-    //             //Токен преобразуем в json
-    //             const tokens2 = await response.json(); //в tokens у нас будет объект (из ответа от сервера), состоящий из полей: accessToken, refreshToken, userId.
-    //             if (tokens2 && !tokens2.error) {
-    //                 //новую пару токен устанавливаем в  setAuthInfo в локал стораге
-    //                 this.setAuthInfo(tokens2.tokens.accessToken, tokens2.tokens.refreshToken);
-    //                 result = true;
-    //             }
-    //         }
-    //     }
-    //     if (!result) {
-    //         this.removeAuthInfo();
-    //     }
-    //
-    //
-    //     return result;
-    //
-    // }
+
+    static async updateRefreshToken() {
+
+        let result = false;//т.е. не получилось обновить токен
+        const refreshToken = this.getAuthInfo(this.refreshTokenKey);
+        if (refreshToken) {
+            const response = await fetch(config.api + '/refresh', {
+                method: 'POST',
+                headers: {
+                    'Content-type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({refreshToken: refreshToken}) //Рефреш токен получили из локал стораге
+            });
+
+
+            if (response && response.status === 200) {
+                //Токен преобразуем в json
+                const tokens = await response.json(); //в tokens у нас будет объект (из ответа от сервера), состоящий из полей: accessToken, refreshToken, userId.
+                if (tokens && !tokens.error) {
+                    //новую пару токен устанавливаем в  setAuthInfo в локал стораге
+                    this.setAuthInfo(tokens.tokens.accessToken, tokens.tokens.refreshToken);
+                    result = true;
+                }
+            }
+        }
+        if (!result) {
+            this.removeAuthInfo();
+        }
+
+
+        return result;
+
+    }
+
+
 
 }

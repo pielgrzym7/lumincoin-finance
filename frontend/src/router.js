@@ -30,7 +30,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new Dashboard(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -72,7 +72,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new Income(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -84,7 +84,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new CreateIncome(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -96,7 +96,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new EditIncome(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -108,7 +108,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new Expenses(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -120,7 +120,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new CreateExpenses(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -132,7 +132,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new EditExpenses(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -144,7 +144,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new IncomeExpenses(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -156,7 +156,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new CreateIncomeExpenses(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             },
@@ -168,7 +168,7 @@ export class Router {
                 load: () => {
                     new CheckAuth(this.openNewRoute.bind(this));
                     new EditIncomeExpenses(this.openNewRoute.bind(this));
-                    new Layout();
+                    new Layout(this.openNewRoute.bind(this));
 
                 },
             }

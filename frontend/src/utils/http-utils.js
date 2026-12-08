@@ -44,23 +44,26 @@ export class HttpUtils {
                     result.redirect = '/login';
                 } else {
                     //2 - токен устарел/невалидный (надо обновить)
-                    // const updateTokenResult = await AuthUtils.updateRefreshToken();
-                    // if (updateTokenResult) {
-                    //запрос повторно
-                    // return this.request(url, method, useAuth, body);
-                    // } else {
-                    //     result.redirect  = '/login';
+                    const updateTokenResult = await AuthUtils.updateRefreshToken();
+                   // AuthUtils.updateRefreshToken();
+                    if (updateTokenResult) {
+                        // запрос повторно
+                        // return this.request(url, method, useAuth, body);
+                    } else {
+                        result.redirect = '/login';
 
-                    // }
-
+                    }
                 }
 
 
             }
+
+
         }
-
-
         return result;
+
+
+
 
 
     }

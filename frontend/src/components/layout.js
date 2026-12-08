@@ -1,12 +1,17 @@
 import {AuthUtils} from "../utils/auth-utils";
+import {HttpUtils} from "../utils/http-utils";
 
 export class Layout {
 
-    constructor() {
+    constructor(openNewRoute) {
+        this.openNewRoute = openNewRoute;
+        this.balance = document.getElementById('dashboard-balance-p');
         this.userName = document.getElementById("user");
         if (AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey)) {
-              this.getUserInfo();
+            this.getUserInfo();
+            // this.getBalance().then();
         }
+        // this.getBalance().then();
 
 
         const path = window.location.pathname;
@@ -84,6 +89,26 @@ export class Layout {
             this.userName.innerText = `${userName} ${userLastName}`
         }
     }
+
+    // async getBalance() {
+    //
+    //     const resultBalance = await HttpUtils.request('/balance');
+    //     if (resultBalance.error || !resultBalance.response) {
+    //         // this.balance.innerText = 'Неизвестно';
+    //         console.log(resultBalance)
+    //         alert('Ошибка при получении баланса. Обратитесь в поддержку!')
+    //         return;
+    //     }
+    //    if (resultBalance) {
+    //         const result = await resultBalance.json();
+    //         this.balance.innerText = result.balance;
+    //     }
+    //
+    // }
+
+
+
+
 }
 
 
