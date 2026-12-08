@@ -38,6 +38,7 @@ export class HttpUtils {
 
         if (response.status < 200 || response.status >= 300) {
             result.error = true;
+
             if (useAuth && response.status === 401) {
                 if (!token) {
                     //1 - токена нет
@@ -45,10 +46,9 @@ export class HttpUtils {
                 } else {
                     //2 - токен устарел/невалидный (надо обновить)
                     const updateTokenResult = await AuthUtils.updateRefreshToken();
-                   // AuthUtils.updateRefreshToken();
                     if (updateTokenResult) {
                         // запрос повторно
-                        // return this.request(url, method, useAuth, body);
+                        return this.request(url, method, useAuth, body);
                     } else {
                         result.redirect = '/login';
 
@@ -61,9 +61,6 @@ export class HttpUtils {
 
         }
         return result;
-
-
-
 
 
     }
