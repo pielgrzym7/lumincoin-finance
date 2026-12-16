@@ -6,6 +6,7 @@ import {Logout} from "./components/auth/logout";
 import {Income} from "./components/income/income";
 import {CreateIncome} from "./components/income/create-income";
 import {EditIncome} from "./components/income/edit-income";
+// import {DeleteIncome} from "./components/income/delete-income";
 import {Expenses} from "./components/expenses/expenses";
 import {CreateExpenses} from "./components/expenses/create-expenses";
 import {EditExpenses} from "./components/expenses/edit-expenses";
@@ -13,7 +14,8 @@ import {IncomeExpenses} from "./components/income-expenses/income-expenses";
 import {CreateIncomeExpenses} from "./components/income-expenses/create-income-expenses";
 import {EditIncomeExpenses} from "./components/income-expenses/edit-income-expenses";
 import {CheckAuth} from "./utils/check-auth";
-import {AuthUtils} from "./utils/auth-utils";
+// import {DeleteExpenses} from "./components/expenses/delete-expenses";
+// import {DeleteIncomeExpenses} from "./components/income-expenses/delete-income-expenses";
 
 
 export class Router {
@@ -101,6 +103,13 @@ export class Router {
 
                 },
             },
+            // {
+            //     route: '/income/delete-income',
+            //     load: () => {
+            //         new DeleteIncome(this.openNewRoute.bind(this));
+            //
+            //     },
+            // },
             {
                 route: '/expenses',
                 title: 'Расходы',
@@ -137,6 +146,13 @@ export class Router {
 
                 },
             },
+            // {
+            //     route: '/expenses/delete-expenses',
+            //     load: () => {
+            //         new DeleteExpenses(this.openNewRoute.bind(this));
+            //
+            //     },
+            // },
             {
                 route: '/income-expenses/income-expenses',
                 title: 'Доходы и Расходы',
@@ -172,7 +188,14 @@ export class Router {
                     new Layout(this.openNewRoute.bind(this));
 
                 },
-            }
+            },
+            // {
+            //     route: '/income-expenses/delete-income-expenses',
+            //     load: () => {
+            //         new DeleteIncomeExpenses(this.openNewRoute.bind(this));
+            //
+            //     },
+            // },
 
         ]
     }

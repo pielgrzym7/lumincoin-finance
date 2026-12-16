@@ -11,7 +11,7 @@ export class Layout {
             this.getUserInfo();
             // this.getBalance().then();
         }
-        // this.getBalance().then();
+        this.getBalance().then();
 
 
         const path = window.location.pathname;
@@ -90,24 +90,20 @@ export class Layout {
         }
     }
 
-    // async getBalance() {
-    //     await AuthUtils.getAuthInfo(AuthUtils.accessTokenKey);
-    //     await AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey);
-    //      await AuthUtils.updateRefreshToken();
-    //     const resultBalance = await HttpUtils.request('/balance');
-    //     console.log(resultBalance)
-    //     if (resultBalance.error || !resultBalance.response) {
-    //         // this.balance.innerText = 'Неизвестно';
-    //         console.log(resultBalance)
-    //         // alert('Ошибка при получении баланса. Обратитесь в поддержку!')
-    //         return;
-    //     }
-    //     if (resultBalance) {
-    //         const result = await resultBalance.json();
-    //         this.balance.innerText = result.balance;
-    //     }
-    //
-    // }
+    async getBalance() {
+        const resultBalance = await HttpUtils.request('/balance');
+        console.log(resultBalance);
+        if (resultBalance.error || !resultBalance.response) {
+            this.balance.innerText = 'Неизвестно';
+
+            alert('Ошибка при получении баланса. Обратитесь в поддержку!')
+            return;
+        }
+        if (resultBalance) {
+            this.balance.innerText = resultBalance.response.balance + ' $ ';
+        }
+
+    }
 
 
 }

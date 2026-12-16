@@ -6,28 +6,29 @@
                 <h1 class="dashboard-title m-0 " style="padding-bottom: 60px">
                     Главная</h1>
 
-                <div class="dashboard-tabs" style="margin-bottom: 140px;font-weight: 500; ">
-                    <ul class="nav nav-tabs border-0" id="dashboard-tabs" role="tablist" style="gap: 20px">
+                <div class="dashboard-tabs income-expenses-tabs fw-medium" style="margin-bottom: 40px">
+                    <ul class="nav nav-tabs border-0 fw-medium" id="dashboard-tabs" role="tablist" style="gap: 20px">
 
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active lh-1 border-0" id="today-tab" data-bs-toggle="tab"
+                            <button class="nav-link active lh-1" id="today-tab" data-bs-toggle="tab"
                                     data-bs-target="#today"
                                     type="button" role="tab" aria-controls="today" aria-selected="true"
-                                    style="height: 37px; width: 100px; border-radius: 4px;background-color:  #6c757d; color: #ffffff">
+                                    style="background-color:  #6c757d; color: #ffffff;border-radius: 4px;">
+
                                 Сегодня
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#week"
                                     type="button" role="tab" aria-controls="week" aria-selected="true"
-                                    style="height: 37px; width: 100px; border-radius: 4px; border: 1px solid #6c757d; color: #6c757d">
+                                    style="border-radius: 4px; border: 1px solid #6c757d; color: #6c757d">
                                 Неделя
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#month"
                                     type="button" role="tab" aria-controls="month" aria-selected="true"
-                                    style="height: 37px; width: 100px; border-radius: 4px; border: 1px solid #6c757d; color: #6c757d">
+                                    style=" border: 1px solid #6c757d; color: #6c757d;border-radius: 4px;">
                                 Месяц
                             </button>
                         </li>
@@ -35,7 +36,7 @@
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#year"
                                     type="button" role="tab" aria-controls="year" aria-selected="true"
-                                    style="height: 37px; width: 100px; border-radius: 4px; border: 1px solid #6c757d; color: #6c757d">
+                                    style="border: 1px solid #6c757d; color: #6c757d;border-radius: 4px;">
                                 Год
                             </button>
                         </li>
@@ -43,7 +44,7 @@
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#all"
                                     type="button" role="tab" aria-controls="all" aria-selected="true"
-                                    style="height: 37px; width: 100px; border-radius: 4px; border: 1px solid #6c757d; color: #6c757d">
+                                    style="border: 1px solid #6c757d; color: #6c757d;border-radius: 4px;">
                                 Все
                             </button>
                         </li>
@@ -51,30 +52,22 @@
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#interval"
                                     type="button" role="tab" aria-controls="interval" aria-selected="true"
-                                    style="height: 37px; width: 100px; border-radius: 4px; border: 1px solid #6c757d; color: #6c757d">
+                                    style=" border: 1px solid #6c757d; color: #6c757d;border-radius: 4px;">
                                 Интервал
                             </button>
                         </li>
-                        <div class="align-self-center"> с</div>
-                        <a class="align-self-center text-decoration-none text-secondary"
-                           style=" border-bottom: 1px solid #6c757d;">Дата</a>
-                        <div class="align-self-center">по</div>
-                        <a class="align-self-center text-decoration-none text-secondary"
-                           style=" border-bottom: 1px solid #6c757d;">Дата</a>
-                    </ul>
 
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="today" role="tabpanel" aria-labelledby="today-tab">сегодня
-                        </div>
-                        <div class="tab-pane" id="week" role="tabpanel" aria-labelledby="week-tab">неделя</div>
-                        <div class="tab-pane" id="month" role="tabpanel" aria-labelledby="month-tab">месяц</div>
-                        <div class="tab-pane" id="year" role="tabpanel" aria-labelledby="year-tab">год</div>
-                        <div class="tab-pane" id="all" role="tabpanel" aria-labelledby="all-tab">все</div>
-                        <div class="tab-pane" id="interval" role="tabpanel" aria-labelledby="interval-tab">интервал
-                        </div>
+                        <div class="align-self-center"> с</div>
+                        <input type="date" id="dateFrom" class="align-self-center border-0 text-secondary">
+                        <div class="align-self-center">по</div>
+                        <input type="date" id="dateTo" class="align-self-center border-0 text-secondary">
+
+                    </ul>
+                    <div id="tabs-interval-error" class="text-danger small justify-content-center d-none"
+                         style="margin-bottom: 20px;margin-top: 20px">
+                        Укажите корректно даты для интервала!
                     </div>
                 </div>
-
                 <div class="chart-pie">
                     <div class="d-flex flex-row" style="gap: 84px">
 
@@ -93,23 +86,6 @@
                     </div>
                 </div>
             </div>
-<!--            <div class="links d-flex flex-row gap-5 flex-wrap mb-5">-->
-
-<!--                <a href="/">1. Dash</a>-->
-<!--                <a href="/login">2. login</a>-->
-<!--                <a href="/sign-up">3. sign-up</a>-->
-<!--                <a href="/404">4. 404</a>-->
-<!--                <a href="/income">5. income</a>-->
-<!--                <a href="/income/edit-income">6. create-income</a>-->
-<!--                &lt;!&ndash;                <a href="/create-income">6. create-income</a>&ndash;&gt;-->
-<!--                <a href="/edit-income">7. edit-income</a>-->
-<!--                <a href="/expenses">8. expenses</a>-->
-<!--                <a href="/create-expenses">9. create-expenses</a>-->
-<!--                <a href="/edit-expenses">10. edit-expenses</a>-->
-<!--                <a href="/income-expenses">11. income-expenses</a>-->
-<!--                <a href="/create-income-expenses">12. create-income-expenses</a>-->
-<!--                <a href="/edit-income-expenses">13. edit-income-expenses</a>-->
-<!--            </div>-->
         </section>
 
     </section>

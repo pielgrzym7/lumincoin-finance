@@ -19,7 +19,7 @@ export class HttpUtils {
         if (useAuth) {
             token = AuthUtils.getAuthInfo(AuthUtils.accessTokenKey);
             if (token) {
-                params.headers['Authorization'] = token;
+                params.headers['x-auth-token'] = token;
             }
         }
 

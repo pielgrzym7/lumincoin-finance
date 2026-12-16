@@ -11,19 +11,23 @@
 
                     <div>
                         <div class="">
-                            <input type="text" class="form-control" id="firstName" placeholder="Название..."
+                            <input type="text" class="form-control" id="edit-expenses-input" placeholder="Название..."
                                    value="Жильё"
                                    required=""
                                    style="width: 397px; height: 38px; padding: 7px 16px; margin-bottom: 20px">
+                            <div class="invalid-feedback error fw-bold" id="edit-expenses-input-error"
+                                 style=" margin-bottom: 20px">
+                                Поле не отредактировано!
+                            </div>
                         </div>
 
-                        <div class=" edit-expenses-buttons d-flex" style="gap: 11px">
-                            <button role="button" class="border-0 lh-1 btn btn-success fw-medium "
+                        <div class=" edit-expenses-buttons d-flex " style="gap: 11px">
+                            <button role="button" class="border-0 lh-1 btn btn-success fw-medium " id="save-button"
                                     style="width: 103px; ">
                                 Сохранить
                             </button>
 
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
+                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium" id="cancel-button"
                                     style="width: 83px; ">
                                 Отмена
                             </button>
