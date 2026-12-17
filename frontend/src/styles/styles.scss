@@ -87,6 +87,7 @@ body {
     line-height: 1;
     white-space: nowrap;
     transition: background-color .15s, color .15s;
+
   }
 
   .nav .nav-item.nav-style {
@@ -114,9 +115,16 @@ body {
     background-color: var(--bs-primary) !important;
   }
 
-  #category-collapse .btn-toggle-nav .nav-link.active {
+  #category-collapse .nav-link {
+    border-left: 1px solid var(--bs-primary);
+    border-right: 1px solid var(--bs-primary);
+    border-bottom: 1px solid var(--bs-primary);
+  }
+
+  #category-collapse .btn-toggle-nav .nav-link.active, #category-collapse .btn-toggle-nav .nav-link {
     color: #fff !important;
     background-color: var(--bs-primary) !important;
+    height: 39px !important;
   }
 
   .active-dash {
@@ -147,12 +155,23 @@ body {
   }
 
   .dashboard-balance {
-    font-size: 14px;
+
     margin-bottom: 20px;
     min-width: 178px;
     width: 178px;
-    padding: 12px 16px;
+    font-size: 14px;
     font-weight: 500;
+    align-items: flex-end;
+  }
+
+  .dashboard-balance .nav-style {
+    padding: 12px 0 0 16px;
+    line-height: 1;
+  }
+
+  .dashboard-balance p {
+    margin: 0;
+    line-height: 1;
   }
 
   .chart-pie h2.fs-3 {
@@ -192,7 +211,7 @@ body {
     margin-bottom: 10px
   }
 
-  .income-block-buttons button  {
+  .income-block-buttons button {
     padding: 12px 16px;
     height: 38px;
     font-size: 14px;
@@ -290,7 +309,7 @@ body {
 }
 
 .create-income-expenses {
-  .create-income-expenses-blocks-inputs input {
+  .create-income-expenses-blocks-inputs input, .create-income-expenses-blocks-inputs .form-select {
     width: 397px;
     height: 38px;
     padding: 7px 16px;

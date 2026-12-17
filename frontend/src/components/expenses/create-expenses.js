@@ -25,11 +25,12 @@ export class CreateExpenses {
         if (!this.createExpenseInputElement.value.trim() || this.createExpenseInputElement.value === 0) {
             this.createExpenseInputElement.classList.add('is-invalid');
             this.createExpenseInputError.style.display = 'flex';
+            isValid = false;
         } else {
             this.createExpenseInputElement.classList.remove('is-invalid');
             this.createExpenseInputError.style.display = 'none';
 
-            isValid = false;
+
         }
 
         return isValid;

@@ -29,7 +29,7 @@ export class Layout {
             }
         });
 
-        //подменюшки "категории"
+        //"категории"
         const subActive = collapse.querySelector('.list-group-item.active');
         if (subActive) {
             toggle.style.borderRadius = '5px 5px 0 0 ';
@@ -47,18 +47,20 @@ export class Layout {
             });
         }
 
-        //скругление нижнего бордера у "категории" и подменю
+        //скругление нижнего бордера у "категории" и подменюшки "категории"
         collapse.addEventListener('show.bs.collapse', () => {
             toggle.classList.add('active-sublink');
             collapse.classList.add('active');
-            collapse.style.color = 'pink';
-            toggle.style.outline = '1px solid var(--bs-primary)';
+            // collapse.style.border = '1px solid black ';
+            // collapse.style.color = 'pink';
+            // toggle.style.outline = '1px solid var(--bs-primary)';
             toggle.style.borderRadius = '5px 5px 0 0';
         });
 
         collapse.addEventListener('hide.bs.collapse', () => {
             if (!collapse.querySelector('.list-group-item.active')) {
                 toggle.classList.remove('active');
+                // toggle.style.borderRadius = '0 ';
                 toggle.style.borderRadius = '5px 5px 5px 5px ';
             } else {
                 toggle.style.borderRadius = '5px 5px 5px 5px ';

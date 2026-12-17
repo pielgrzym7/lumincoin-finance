@@ -14,7 +14,7 @@ export class IncomeExpenses {
         this.intervalErrorElement = document.getElementById('tabs-interval-error');
         this.modalContainer = document.getElementById('staticBackdrop');
         this.confirmDeleteButton = document.getElementById('delete-button');
-
+        this.balance = document.getElementById('dashboard-balance-p');
         this.getOperationsDay().then();
 
         // для фильтрации по выбору дат в календаре
@@ -245,8 +245,11 @@ export class IncomeExpenses {
             if (activeBtn) {
                 activeBtn.click();
             }
+            this.getBalance().then();
         };
+
     }
+
 
     handleIntervalChange() {
         if (this.startDateInputElement.value && this.endDateInputElement.value) {
@@ -270,6 +273,19 @@ export class IncomeExpenses {
             this.getOperationsByInterval().then();
         } else {
             this.intervalErrorElement.style.display = 'flex';
+        }
+    }
+    async getBalance() {
+        const resultBalance = await HttpUtils.request('/balance');
+        console.log(resultBalance);
+        if (resultBalance.error || !resultBalance.response) {
+            this.balance.innerText = 'Неизвестно';
+
+            alert('Ошибка при получении баланса. Обратитесь в поддержку!')
+            return;
+        }
+        if (resultBalance) {
+            this.balance.innerText = resultBalance.response.balance + ' $ ';
         }
     }
 
