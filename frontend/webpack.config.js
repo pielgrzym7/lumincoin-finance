@@ -9,11 +9,13 @@ const __dirname = path.dirname(__filename);
 
 export default {
     mode: 'development',
-    entry: './src/app.js',
+    devtool: 'inline-source-map',
+    entry: './src/app.ts',
     output: {
         filename: "app.js",
         path: path.resolve(__dirname, 'dist'),
-        publicPath: '/' //чтобы можно было в урл строку напрямую вводить /expenses/edit-expenses, а не только /expenses.
+        publicPath: '/', //чтобы можно было в урл строку напрямую вводить /expenses/edit-expenses, а не только /expenses.
+        clean: true,
     },
     devServer: {
         static: path.resolve(__dirname, 'public'),
@@ -31,7 +33,15 @@ export default {
                     "sass-loader",
                 ],
             },
+            {
+                test: /\.tsx?$/,
+                use: "ts-loader",
+                exclude: /node_modules/,
+            },
         ],
+    },
+    resolve: {
+        extensions: [".tsx", ".ts", ".js"],
     },
     plugins: [
         new HtmlWebpackPlugin({

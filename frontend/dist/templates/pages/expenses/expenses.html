@@ -7,153 +7,34 @@
                 <h1 class="expenses-title m-0" style="padding-bottom: 40px ">
                     Расходы</h1>
 
-                <div class="expenses-blocks d-flex flex-row flex-wrap fw-medium" style="gap: 20px; row-gap: 20px;">
+                <div class="expenses-blocks d-flex flex-row flex-wrap fw-medium" style="gap: 20px; row-gap: 20px;"
+                     id="expenses-blocks">
 
                     <div class="expenses-block d-flex flex-column">
                         <div class="expenses-block-title lh-1">Еда
                         </div>
                         <div class="expenses-block-buttons ">
-                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium "
-                                    style=" width: 134px; margin-right: 10px">Редактировать
+                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium  edit-button "
+                                    style=" width: 134px; margin-right: 10px" id="edit-button">Редактировать
                             </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 88px;">
+                            <button role="button"
+                                    class="border-0 lh-1 btn btn-danger fw-medium delete-button modal-delete-button"
+                                    id="modal-delete-button"
+                                    style=" width: 88px;min-width: 88px;" data-bs-target="#staticBackdrop"
+                                    data-bs-toggle="modal">
                                 Удалить
                             </button>
                         </div>
                     </div>
 
-                    <div class="expenses-block d-flex flex-column">
-                        <div class="expenses-block-title lh-1">Жильё
-                        </div>
-                        <div class="expenses-block-buttons">
-                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium "
-                                    style=" width: 134px; margin-right: 10px">
-                                Редактировать
-                            </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 88px; ">
-                                Удалить
-                            </button>
-                        </div>
-                    </div>
 
-                    <div class="expenses-block d-flex flex-column">
-                        <div class="expenses-block-title lh-1">Здоровье
-                        </div>
-                        <div class="expenses-block-buttons">
-                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium "
-                                    style=" width: 134px; margin-right: 10px">
-                                Редактировать
-                            </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 88px;">
-                                Удалить
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="expenses-block d-flex flex-column">
-                        <div class="expenses-block-title lh-1">Кафе
-                        </div>
-                        <div class="expenses-block-buttons">
-                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium "
-                                    style=" width: 134px; margin-right: 10px">
-                                Редактировать
-                            </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 88px; ">
-                                Удалить
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="expenses-block d-flex flex-column">
-                        <div class="expenses-block-title lh-1">Авто
-                        </div>
-                        <div class="expenses-block-buttons">
-                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium "
-                                    style="width: 134px; margin-right: 10px">
-                                Редактировать
-                            </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 88px; ">
-                                Удалить
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="expenses-block d-flex flex-column">
-                        <div class="expenses-block-title lh-1">Одежда
-                        </div>
-                        <div class="expenses-block-buttons">
-                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium "
-                                    style=" width: 134px; margin-right: 10px">
-                                Редактировать
-                            </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 88px; ">
-                                Удалить
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="expenses-block d-flex flex-column">
-                        <div class="expenses-block-title lh-1">Развлечения
-                        </div>
-                        <div class="expenses-block-buttons">
-                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium "
-                                    style=" width: 134px; margin-right: 10px">
-                                Редактировать
-                            </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 88px; ">
-                                Удалить
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="expenses-block d-flex flex-column">
-                        <div class="expenses-block-title lh-1">Счета
-                        </div>
-                        <div class="expenses-block-buttons">
-                            <button role="button" class="border-0 lh-1 btn btn-primary fw-medium "
-                                    style="width: 134px; margin-right: 10px">
-                                Редактировать
-                            </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium"
-                                    style=" width: 88px; ">
-                                Удалить
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="expenses-block d-flex flex-column">
-                        <div class="expenses-block-title lh-1">Спорт
-                        </div>
-                        <div class="expenses-block-buttons">
-                            <button role="button" class="border-0 lh-1 btn  btn-primary fw-medium"
-                                    style=" width: 134px; margin-right: 10px">
-                                Редактировать
-                            </button>
-                            <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 88px; ">
-                                Удалить
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="expenses-block d-flex">
-                        <div class="expenses-block-buttons align-content-center m-auto">
-                            <button role="button" class="border-0 " style="background: none; color: #CED4DA"><i
-                                    class="fa-solid fa-plus"></i></button>
-                        </div>
-                    </div>
+                    <!--                    <div class="expenses-block d-flex">-->
+                    <!--                        <div class="expenses-block-buttons align-content-center m-auto">-->
+                    <!--                            <button role="button" class="border-0 " style="background: none; color: #CED4DA"><i-->
+                    <!--                                    class="fa-solid fa-plus"></i></button>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
                 </div>
-                <button type="button" class="btn btn-warning d-none" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
-                        style="margin-top: 80px;">
-                    Попап для кнопки удалить
-                </button>
 
             </div>
 
@@ -172,12 +53,14 @@
                             <div class="modal-footer border-0 p-0 m-auto d-flex" style="gap: 12px">
                                 <button type="button" class="btn btn-success m-0 lh-1 text-white"
                                         data-bs-dismiss="modal"
-                                        style=" padding: 12px 16px; width: 111px; height: 38px;  border-radius: 5px; font-size: 14px">
+                                        style=" padding: 12px 16px; width: 111px; height: 38px;  border-radius: 5px; font-size: 14px; white-space: nowrap;"
+                                        id="delete-button">
                                     Да, удалить
                                 </button>
                                 <button type="button" class="btn btn-danger m-0 lh-1 text-white "
                                         data-bs-dismiss="modal"
-                                        style=" padding: 12px 16px; width: 107px; height: 38px; border-radius: 5px; font-size: 14px">
+                                        style=" padding: 12px 16px; width: 107px; height: 38px; border-radius: 5px; font-size: 14px; white-space: nowrap;"
+                                        id="cancel-delete-button">
                                     Не удалять
                                 </button>
                             </div>

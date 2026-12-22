@@ -1,14 +1,18 @@
-import config from "../config/config.js";
+import config from "../config/config";
 
 export class CommonUtils {
-    static operationsType(type) {
-        let typeHtml = null;
+    public static operationsType(type: string): string {
+        let typeHtml: string = '';
+
         switch (type) {
             case config.type.income:
                 typeHtml = '<span style="color: green">доход</span>';
                 break;
             case config.type.expense:
                 typeHtml = '<span style="color: red">расход</span>';
+                break;
+            default:
+                typeHtml = '';
                 break;
         }
         return typeHtml;

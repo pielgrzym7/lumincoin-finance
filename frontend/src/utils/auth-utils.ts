@@ -1,12 +1,18 @@
 import config from "../config/config";
+import {LoginResponseType} from "../types/login-response.type";
 
 export class AuthUtils {
-    static accessTokenKey = 'accessToken';
-    static refreshTokenKey = 'refreshToken';
-    static userInfoTokenKey = 'userInfo';
+    public static accessTokenKey = 'accessToken';
+    public static refreshTokenKey = 'refreshToken';
+    public static userInfoTokenKey = 'userInfo';
+
+    public static setAuthInfo(
+        accessToken: string | null = null,
+        refreshToken: string | null = null,
+        userInfo: unknown = null
+    ): void {
 
 
-    static setAuthInfo(accessToken = null, refreshToken = null, userInfo = null) {
         if (accessToken) {
             localStorage.setItem(this.accessTokenKey, accessToken);
         }
@@ -19,33 +25,32 @@ export class AuthUtils {
     }
 
 
-    static removeAuthInfo() {
+    public static removeAuthInfo(): void {
         localStorage.removeItem(this.accessTokenKey);
         localStorage.removeItem(this.refreshTokenKey);
         localStorage.removeItem(this.userInfoTokenKey);
     }
 
-    static getAuthInfo(key = null) {
+    public static getAuthInfo(key: string | null = null):
+        string | { [x: string]: string | null } | null {
         if (key && [this.accessTokenKey, this.refreshTokenKey, this.userInfoTokenKey].includes(key)) {
             return localStorage.getItem(key);
-
         } else {
-            //Отдадим все данные
             return {
                 [this.accessTokenKey]: localStorage.getItem(this.accessTokenKey),
                 [this.refreshTokenKey]: localStorage.getItem(this.refreshTokenKey),
                 [this.userInfoTokenKey]: localStorage.getItem(this.userInfoTokenKey),
-            }
+            };
         }
     }
 
 
-    static async updateRefreshToken() {
+    public static async updateRefreshToken(): Promise<LoginResponseType | boolean> {
+        let result: LoginResponseType | boolean = false;//т.е. не получилось обновить токен
+        const refreshToken = this.getAuthInfo(this.refreshTokenKey) as string | null;
 
-        let result = false;//т.е. не получилось обновить токен
-        const refreshToken = this.getAuthInfo(this.refreshTokenKey);
         if (refreshToken) {
-            const response = await fetch(config.api + '/refresh', {
+            const response: Response = await fetch(config.api + '/refresh', {
                 method: 'POST',
                 headers: {
                     'Content-type': 'application/json',
@@ -57,18 +62,18 @@ export class AuthUtils {
 
             if (response && response.status === 200) {
                 //Токен преобразуем в json
-                const tokens2 = await response.json(); //в tokens у нас будет объект (из ответа от сервера), состоящий из полей: accessToken, refreshToken, userId.
+                const tokens2 = await response.json();
                 if (tokens2 && !tokens2.error) {
                     //новую пару токен устанавливаем в  setAuthInfo в локал стораге
                     this.setAuthInfo(tokens2.tokens.accessToken, tokens2.tokens.refreshToken);
-                    result = true;
+                    // result = true;
+                    result = tokens2;
                 }
             }
         }
         if (!result) {
             this.removeAuthInfo();
         }
-
 
         return result;
 

@@ -9,24 +9,26 @@
 
                 <div class="income-expenses-block-buttons d-flex" style="gap: 10px; margin-bottom: 40px">
                     <button role="button" class="border-0 lh-1 btn btn-success fw-medium "
-                            style=" width: 130px; ">
+                            style=" width: 130px; " id="create-income">
                         Создать доход
                     </button>
 
                     <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                            style=" width: 137px;">
+                            style=" width: 137px;" id="create-expense">
                         Создать расход
                     </button>
+
                 </div>
 
                 <div class="dashboard-tabs income-expenses-tabs fw-medium" style="margin-bottom: 40px">
                     <ul class="nav nav-tabs border-0 fw-medium" id="dashboard-tabs" role="tablist" style="gap: 20px">
 
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active lh-1 border-0" id="today-tab" data-bs-toggle="tab"
+                            <button class="nav-link active lh-1" id="today-tab" data-bs-toggle="tab"
                                     data-bs-target="#today"
                                     type="button" role="tab" aria-controls="today" aria-selected="true"
-                                    style="background-color:  #6c757d; color: #ffffff">
+                                    style="background-color:  #6c757d; color: #ffffff; border-radius: 4px;">
+
                                 Сегодня
                             </button>
                         </li>
@@ -40,7 +42,7 @@
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#month"
                                     type="button" role="tab" aria-controls="month" aria-selected="true"
-                                    style=" border: 1px solid #6c757d; color: #6c757d">
+                                    style=" border: 1px solid #6c757d; color: #6c757d;border-radius: 4px;">
                                 Месяц
                             </button>
                         </li>
@@ -48,7 +50,7 @@
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#year"
                                     type="button" role="tab" aria-controls="year" aria-selected="true"
-                                    style="border: 1px solid #6c757d; color: #6c757d">
+                                    style="border: 1px solid #6c757d; color: #6c757d;border-radius: 4px;">
                                 Год
                             </button>
                         </li>
@@ -56,7 +58,7 @@
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#all"
                                     type="button" role="tab" aria-controls="all" aria-selected="true"
-                                    style="border: 1px solid #6c757d; color: #6c757d">
+                                    style="border: 1px solid #6c757d; color: #6c757d;border-radius: 4px;">
                                 Все
                             </button>
                         </li>
@@ -64,27 +66,20 @@
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  lh-1" id="" data-bs-toggle="tab" data-bs-target="#interval"
                                     type="button" role="tab" aria-controls="interval" aria-selected="true"
-                                    style=" border: 1px solid #6c757d; color: #6c757d">
+                                    style=" border: 1px solid #6c757d; color: #6c757d;border-radius: 4px;">
                                 Интервал
                             </button>
                         </li>
-                        <div class="align-self-center"> с</div>
-                        <a class="align-self-center text-decoration-none text-secondary"
-                           style=" border-bottom: 1px solid #6c757d;">Дата</a>
-                        <div class="align-self-center">по</div>
-                        <a class="align-self-center text-decoration-none text-secondary"
-                           style=" border-bottom: 1px solid #6c757d;">Дата</a>
-                    </ul>
 
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="today" role="tabpanel" aria-labelledby="today-tab">сегодня
-                        </div>
-                        <div class="tab-pane" id="week" role="tabpanel" aria-labelledby="week-tab">неделя</div>
-                        <div class="tab-pane" id="month" role="tabpanel" aria-labelledby="month-tab">месяц</div>
-                        <div class="tab-pane" id="year" role="tabpanel" aria-labelledby="year-tab">год</div>
-                        <div class="tab-pane" id="all" role="tabpanel" aria-labelledby="all-tab">все</div>
-                        <div class="tab-pane" id="interval" role="tabpanel" aria-labelledby="interval-tab">интервал
-                        </div>
+                        <div class="align-self-center"> с</div>
+                        <input type="date" id="dateFrom" class="align-self-center border-0 text-secondary">
+                        <div class="align-self-center">по</div>
+                        <input type="date" id="dateTo" class="align-self-center border-0 text-secondary">
+
+                    </ul>
+                    <div id="tabs-interval-error" class="text-danger small justify-content-center d-none"
+                         style="margin-bottom: 20px;margin-top: 20px">
+                        Укажите корректно даты для интервала!
                     </div>
                 </div>
 
@@ -100,35 +95,36 @@
                         <th scope="col"></th>
                     </tr>
                     </thead>
-                    <tbody>
-                    <tr>
-                        <th scope="row">1</th>
-                        <td style="color: #198754">доход</td>
-                        <td>зарплата</td>
-                        <td>500$</td>
-                        <td>11.09.2022</td>
-                        <td></td>
-                        <td>
-                            <div class="d-flex" style="gap: 11px"><i class="fa-solid fa-trash"></i><i
-                                    class="fa-solid fa-edit"></i></div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <th scope="row">2</th>
-                        <td style="color: #DC3545">расход</td>
-                        <td>жильё</td>
-                        <td>2 500$</td>
-                        <td>12.09.2022</td>
-                        <td></td>
-                        <td>
-                            <div class="d-flex" style="gap: 11px"><i class="fa-solid fa-trash"></i><i
-                                    class="fa-solid fa-edit"></i></div>
-                        </td>
-                    </tr>
+                    <tbody id="tbody-filter-table">
+                    <!--                    <tr>-->
+                    <!--                        <th scope="row">1</th>-->
+                    <!--                        <td style="color: #198754">доход</td>-->
+                    <!--                        <td>зарплата</td>-->
+                    <!--                        <td>500$</td>-->
+                    <!--                        <td>11.09.2022</td>-->
+                    <!--                        <td></td>-->
+                    <!--                        <td>-->
+                    <!--                            <div class="d-flex table-icons " style="gap: 11px"><i class="fa-solid fa-trash" id="table-icon-delete" style="cursor:pointer"></i><i-->
+                    <!--                                    class="fa-solid fa-edit" style="cursor:pointer" id="table-icon-edit"></i></div>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+                    <!--                    <tr>-->
+                    <!--                        <th scope="row">2</th>-->
+                    <!--                        <td style="color: #DC3545">расход</td>-->
+                    <!--                        <td>жильё</td>-->
+                    <!--                        <td>2 500$</td>-->
+                    <!--                        <td>12.09.2022</td>-->
+                    <!--                        <td></td>-->
+                    <!--                        <td>-->
+                    <!--                            <div class="d-flex" style="gap: 11px"><i class="fa-solid fa-trash"></i><i-->
+                    <!--                                    class="fa-solid fa-edit"></i></div>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
                     </tbody>
                 </table>
 
-                <button type="button" class="btn btn-warning d-none" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
+                <button type="button" class="btn btn-warning d-none" data-bs-toggle="modal"
+                        data-bs-target="#staticBackdrop"
                         style="margin-top: 80px;">
                     Попап для иконки удалить
                 </button>
@@ -147,12 +143,14 @@
                             <div class="modal-footer border-0 p-0 m-auto d-flex" style="gap: 12px">
                                 <button type="button" class="btn btn-success m-0 lh-1 text-white"
                                         data-bs-dismiss="modal"
-                                        style=" padding: 12px 16px; width: 111px; height: 38px;  border-radius: 5px; font-size: 14px">
+                                        style=" padding: 12px 16px; width: 111px; height: 38px;  border-radius: 5px; font-size: 14px;white-space: nowrap;"
+                                        id="delete-button">
                                     Да, удалить
                                 </button>
                                 <button type="button" class="btn btn-danger m-0 lh-1 text-white "
                                         data-bs-dismiss="modal"
-                                        style=" padding: 12px 16px; width: 107px; height: 38px; border-radius: 5px; font-size: 14px">
+                                        style=" padding: 12px 16px; width: 107px; height: 38px; border-radius: 5px; font-size: 14px; white-space: nowrap;"
+                                        id="cancel-delete-button">
                                     Не удалять
                                 </button>
                             </div>

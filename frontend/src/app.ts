@@ -1,12 +1,13 @@
 //экземпляр приложения
 
 import "./styles/styles.scss";
-import {Router} from "./router.js";
-
+import {Router} from "./router";
 
 class App {
+    private router: Router;
+
     constructor() {
-        new Router();
+        this.router = new Router();
     }
 }
 

@@ -2,7 +2,9 @@ import {AuthUtils} from "../../utils/auth-utils";
 import {HttpUtils} from "../../utils/http-utils";
 
 export class Logout {
-    constructor(openNewRoute) {
+    public openNewRoute: (route: string) => void;
+
+    constructor(openNewRoute: (route: string) => void) {
 
         console.log('logout')
         this.openNewRoute = openNewRoute;
@@ -11,7 +13,7 @@ export class Logout {
 
     }
 
-    async logout() {
+    async logout(): Promise<void> {
         await HttpUtils.request('/logout', 'POST', false, {
             refreshToken: AuthUtils.getAuthInfo(AuthUtils.refreshTokenKey)
         });
@@ -21,8 +23,6 @@ export class Logout {
 
     }
 }
-
-
 
 
 

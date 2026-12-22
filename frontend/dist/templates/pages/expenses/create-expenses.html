@@ -11,19 +11,24 @@
 
                     <div>
                         <div class="">
-                            <input type="text" class="form-control" id="firstName" placeholder="Название..." value=""
+                            <input type="text" class="form-control" id="create-expense-input" placeholder="Название..."
+                                   value=""
                                    required=""
                                    style="width: 397px; height: 38px; padding: 7px 16px; margin-bottom: 20px">
+                            <div class="invalid-feedback error fw-bold" id="create-expense-input-error"
+                                 style=" margin-bottom: 20px">
+                                Поле не создано!
+                            </div>
                         </div>
 
                         <div class="create-expenses-block-buttons d-flex" style="gap: 11px">
                             <button role="button" class="border-0 lh-1 btn btn-success fw-medium "
-                                    style=" width: 88px;">
+                                    style=" width: 88px;" id="save-button">
                                 Создать
                             </button>
 
                             <button role="button" class="border-0 lh-1 btn btn-danger fw-medium "
-                                    style=" width: 83px; ">
+                                    style=" width: 83px; " id="cancel-button">
                                 Отмена
                             </button>
                         </div>

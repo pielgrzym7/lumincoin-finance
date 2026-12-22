@@ -6,7 +6,9 @@
   "license": "ISC",
   "author": "",
   "main": "index.js",
+  "type": "module",
   "scripts": {
+    "start": "http-server ./dist",
     "build": "webpack",
     "dev": "webpack serve --open"
   },
@@ -14,9 +16,11 @@
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
-    "chart.js": "^4.6.1"
+    "chart.js": "^4.6.1",
+    "http-server": "^14.1.1"
   },
   "devDependencies": {
+    "@types/bootstrap": "^5.2.11",
     "autoprefixer": "^10.6.2",
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.5",
@@ -25,6 +29,8 @@
     "sass": "^1.107.1",
     "sass-loader": "^17.1.0",
     "style-loader": "^4.0.0",
+    "ts-loader": "^10.0.0",
+    "typescript": "^7.1.2",
     "webpack": "^5.112.2",
     "webpack-cli": "^7.3.1",
     "webpack-dev-server": "^6.1.0"

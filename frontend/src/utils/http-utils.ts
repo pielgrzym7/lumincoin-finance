@@ -1,24 +1,34 @@
 import config from "../config/config";
 import {AuthUtils} from "./auth-utils";
+import {ResultResponseType} from "../types/result-response.type";
+import {LoginResponseType} from "../types/login-response.type";
 
 export class HttpUtils {
-    static async request(url, method = 'GET', useAuth = true, body = null) {
-        const result = {
+    public static async request<T>(url: string, method: string = 'GET', useAuth: boolean = true, body: any = null): Promise<ResultResponseType<T> | null> {
+        const result: ResultResponseType<any> = {
             error: false,
             response: null,
         };
 
-        const params = {
+        const params: any = {
             method: method,
             headers: {
                 'Content-type': 'application/json',
                 'Accept': 'application/json',
             },
         };
-        let token = null;
+
+
+        let token: string | null = null;
         if (useAuth) {
-            token = AuthUtils.getAuthInfo(AuthUtils.accessTokenKey);
-            if (token) {
+            const tokenInfo: string | {
+                [x: string]: string | null
+            } | null = AuthUtils.getAuthInfo(AuthUtils.accessTokenKey);
+            if (typeof tokenInfo === 'string') {
+                token = tokenInfo;
+            }
+
+            if (token !== null && token !== '') {
                 params.headers['x-auth-token'] = token;
             }
         }
@@ -27,7 +37,8 @@ export class HttpUtils {
             params.body = JSON.stringify(body)
         }
 
-        let response = null;
+        // let response = null;
+        let response: Response;
         try {
             response = await fetch(config.api + url, params);
             result.response = await response.json();
@@ -45,24 +56,19 @@ export class HttpUtils {
                     result.redirect = '/login';
                 } else {
                     //2 - токен устарел/невалидный (надо обновить)
-                    const updateTokenResult = await AuthUtils.updateRefreshToken();
+                    const updateTokenResult: LoginResponseType | boolean = await AuthUtils.updateRefreshToken();
                     if (updateTokenResult) {
                         // запрос повторно
-                        return this.request(url, method, useAuth, body);
+                        return this.request<T>(url, method, useAuth, body);
                     } else {
                         result.redirect = '/login';
 
                     }
                 }
-
-
             }
-
 
         }
         return result;
-
-
     }
 }
 

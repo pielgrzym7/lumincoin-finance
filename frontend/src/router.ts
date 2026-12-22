@@ -1,12 +1,11 @@
 import {Dashboard} from "./components/dashboard";
-import {Layout} from "./components/layout.js";
+import {Layout} from "./components/layout";
 import {Login} from "./components/auth/login";
 import {SignUp} from "./components/auth/sign-up";
 import {Logout} from "./components/auth/logout";
 import {Income} from "./components/income/income";
 import {CreateIncome} from "./components/income/create-income";
 import {EditIncome} from "./components/income/edit-income";
-// import {DeleteIncome} from "./components/income/delete-income";
 import {Expenses} from "./components/expenses/expenses";
 import {CreateExpenses} from "./components/expenses/create-expenses";
 import {EditExpenses} from "./components/expenses/edit-expenses";
@@ -14,11 +13,14 @@ import {IncomeExpenses} from "./components/income-expenses/income-expenses";
 import {CreateIncomeExpenses} from "./components/income-expenses/create-income-expenses";
 import {EditIncomeExpenses} from "./components/income-expenses/edit-income-expenses";
 import {CheckAuth} from "./utils/check-auth";
-// import {DeleteExpenses} from "./components/expenses/delete-expenses";
-// import {DeleteIncomeExpenses} from "./components/income-expenses/delete-income-expenses";
-
+import type {RouteType} from "./types/route.type.ts";
 
 export class Router {
+    readonly titlePageElement: HTMLElement | null;
+    readonly contentPageElement: HTMLElement | null;
+
+    private routes: RouteType [];
+
     constructor() {
         this.titlePageElement = document.getElementById('title-page');
         this.contentPageElement = document.getElementById('content');
@@ -103,13 +105,6 @@ export class Router {
 
                 },
             },
-            // {
-            //     route: '/income/delete-income',
-            //     load: () => {
-            //         new DeleteIncome(this.openNewRoute.bind(this));
-            //
-            //     },
-            // },
             {
                 route: '/expenses',
                 title: 'Расходы',
@@ -146,13 +141,6 @@ export class Router {
 
                 },
             },
-            // {
-            //     route: '/expenses/delete-expenses',
-            //     load: () => {
-            //         new DeleteExpenses(this.openNewRoute.bind(this));
-            //
-            //     },
-            // },
             {
                 route: '/income-expenses/income-expenses',
                 title: 'Доходы и Расходы',
@@ -189,41 +177,36 @@ export class Router {
 
                 },
             },
-            // {
-            //     route: '/income-expenses/delete-income-expenses',
-            //     load: () => {
-            //         new DeleteIncomeExpenses(this.openNewRoute.bind(this));
-            //
-            //     },
-            // },
-
         ]
     }
 
-    initEvents() {
+    private initEvents(): void {
         window.addEventListener('DOMContentLoaded', this.activateRoute.bind(this)); //ф-ция сработает  когда пользователь впервые вошел на стр
         window.addEventListener('popstate', this.activateRoute.bind(this)); //когда пользователь уже на стр и переходит по страницам нашего веб-прил
         document.addEventListener('click', this.clickHandler.bind(this));
     }
 
-    async openNewRoute(url) {
+    public async openNewRoute(url: string): Promise<void> {
         history.pushState({}, '', url);
         await this.activateRoute();
     }
 
-    async clickHandler(event) {
-
-        let element = null;
-        if (event.target.nodeName === 'A') {
-            element = event.target;
-        } else if (event.target.parentNode.nodeName === 'A') {
-            element = event.target.parentNode;
+    private async clickHandler(event: MouseEvent): Promise<void> {
+        let element: HTMLAnchorElement | null = null;
+        const target = event.target as HTMLElement | null;
+        if (!target) {
+            return;
+        }
+        if (target.nodeName === 'A') {
+            element = target as HTMLAnchorElement;
+        } else if (target.parentNode instanceof HTMLAnchorElement) {
+            element = target.parentNode;
         }
 
         if (element) {
             event.preventDefault();
 
-            const url = element.href.replace(window.location.origin, '')
+            const url: string = element.href.replace(window.location.origin, '')
             if (!url || element.href === '/#' || url.startsWith('javascript:void(0);')) {
                 return;
             }
@@ -234,9 +217,10 @@ export class Router {
 
     }
 
-    async activateRoute() {
-        const urlRoute = window.location.pathname;
-        const newRoute = this.routes.find(item => item.route === urlRoute);
+
+    private async activateRoute(): Promise<void> {
+        const urlRoute: string = window.location.pathname;
+        const newRoute: RouteType | undefined = this.routes.find(item => item.route === urlRoute);
 
         if (!newRoute) {
             history.pushState({}, '', '/404');
@@ -245,20 +229,23 @@ export class Router {
         if (newRoute.title === undefined || !newRoute.title) {
             history.pushState({}, '', '/404');
         }
-        if (newRoute.title) {
+        if (newRoute.title && this.titlePageElement) {
             this.titlePageElement.innerText = newRoute.title + ' | LuminCoin Finance';
         }
 
 
         if (newRoute.filePathTemplate) {
-            let contentBlock = this.contentPageElement;
+            let contentBlock: HTMLElement | null = this.contentPageElement;
             if (newRoute.useLayout) {
                 //рендер лояута в #content, и в лояут filePathTemplate
-                this.contentPageElement.innerHTML = await fetch(newRoute.useLayout).then(response => response.text());
-                contentBlock = document.getElementById('main-content'); //.content-layout
+                if (this.contentPageElement) {
+                    this.contentPageElement.innerHTML = await fetch(newRoute.useLayout).then(response => response.text());
+                    contentBlock = document.getElementById('main-content'); //.content-layout
+                }
             }
-            contentBlock.innerHTML = await fetch(newRoute.filePathTemplate).then(response => response.text());
-
+            if (contentBlock) {
+                contentBlock.innerHTML = await fetch(newRoute.filePathTemplate).then(response => response.text());
+            }
         }
 
 
@@ -276,5 +263,5 @@ export class Router {
 
         }
     }
-
 }
+
